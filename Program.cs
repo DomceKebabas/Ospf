@@ -71,8 +71,8 @@ class Program
                 Console.WriteLine();
                 break;
 
-            case "conf":
-                if (args.Length < 2) { Console.WriteLine("  Usage: conf <name>"); break; }
+            case "router":
+                if (args.Length < 2) { Console.WriteLine("  Usage: router <name>"); break; }
                 rName = args[1];
                 if (net.FindRouter(rName) is null)
                 {
@@ -84,7 +84,6 @@ class Program
             case "link":
                 return CliMode.Link;
 
-            case "quit":
             case "exit":
                 net.Active = false;
                 foreach (var r in net.AllRouters()) r.Disabled = true;
@@ -132,15 +131,15 @@ class Program
                 Console.WriteLine();
                 break;
 
-            case "shutdown":
+            case "disable":
                 router.Disabled = true;
                 Console.WriteLine($"  Router {rName} disabled.");
                 break;
 
-            case "no" when Arg(args, 1) == "shutdown":
+            case "enable":
                 router.Disabled = false;
                 new Thread(router.Run) { IsBackground = true }.Start();
-                Console.WriteLine($"  Router {rName} started.");
+                Console.WriteLine($"  Router {rName} enabled.");
                 break;
 
             case "delete":
@@ -216,16 +215,16 @@ class Program
 Base mode:
   show routers          - list all routers
   show links            - list all links
-  conf <name>           - enter router config mode
+  router <name>         - enter router config mode
   link                  - enter link mode
-  quit | exit           - exit the program
+  exit                  - exit the program
 
 Router mode:
   show neighbors        - list neighbors
   show routes           - show routing table
   show logs             - show event log
-  shutdown              - disable the router
-  no shutdown           - enable the router
+  disable               - disable the router
+  enable                - enable the router
   delete                - remove router from network
   exit                  - return to base mode
 
